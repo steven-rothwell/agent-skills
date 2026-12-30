@@ -15,11 +15,17 @@ A collection of reusable [agent skills](https://agentskills.io/specification) fo
 | [`review-test-quality`](./review-test-quality/SKILL.md) | Checks whether tests catch real regressions, exercise relevant boundaries, and run reliably. |
 | [`csharp-unit-test-naming`](./csharp-unit-test-naming/SKILL.md) | Applies the three-part C# unit test naming convention and distinguishes overloaded methods by parameter signature. |
 
+## Setup
+
+Copy or link the skill folders you want into your agent's skill directory. For [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills), use `.agents/skills/` in the project you want to review or `$HOME/.agents/skills/` for all projects. Cloning this repository alone leaves the folders outside those discovery paths.
+
+For the full review workflow, keep all eight folders side by side. For example, the lead and a specialist should appear at `.agents/skills/review-pull-request/SKILL.md` and `.agents/skills/review-dotnet/SKILL.md`.
+
 ## Reviewing changes
 
 Use `$review-pull-request` for one prioritized report. The lead selects specialists based on the behavior that changed. A C# query using SQL Server can call for `review-dotnet`, `review-database`, and `review-sql-server` even when the diff contains only a `.cs` file. Each specialist also works independently.
 
-The lead can review alone or delegate distinct questions to up to two additional reviewers where supported. The lead verifies findings and combines duplicates. Keep the skill directories together or make them available through your agent's skill catalog for automatic selection.
+The lead can review alone or delegate distinct questions to up to two additional reviewers where supported. The lead verifies findings and combines duplicates.
 
 Reviews stay private by default. The lead prefers GitHub CLI (`gh`) for GitHub access and only publishes when asked. If sign-in is needed, choose between signing in and continuing privately with a local diff or supplied patch.
 
