@@ -5,7 +5,9 @@ description: Use when asked to review a pull request (PR), assess a proposed bra
 
 # Review a pull request
 
-Deliver one evidence-based review of the requested changes. Default to a private report. Editing code, posting comments, resolving threads, submitting a verdict, and merging each require authorization for that action.
+For a GitHub PR, use GitHub CLI (`gh`) first and post new, verified findings as inline review comments by default. This includes a request consisting of `$review-pull-request` and a PR URL. Keep the summary in chat.
+
+Honor requests for private, draft, or chat-only feedback. Keep standalone branch and patch reviews in chat. If the host requires additional authorization to post, ask once for the verified comments before sending them. Editing code, resolving threads, submitting a verdict, and merging each require separate authorization.
 
 ## GitHub access
 
@@ -73,12 +75,13 @@ Report issues introduced or made worse by the change. Separate open questions an
 
 Close with the revision or patch reviewed, checks performed, and important gaps. If the head changes before publication, recheck affected findings and line locations. If that is impossible, keep the report private and identify the stale revision.
 
-## Publish only when requested
+## Post inline findings
 
-The lead redacts sensitive details, rechecks the PR head immediately before posting, and verifies inline locations against the reviewed diff. A request to comment does not authorize approval or a request for changes.
+Only the lead posts. Redact sensitive details, recheck the PR head immediately before posting, and verify each location against the reviewed diff. Keep findings without a valid inline location in chat. If there are no new findings to post, skip GitHub writes.
 
-- For a review summary, use `gh api --method POST repos/OWNER/REPO/pulls/NUMBER/reviews --input -` with JSON containing `event` set to `COMMENT`, a nonempty `body`, and the full reviewed SHA in `commit_id`. Include inline `comments` when requested.
-- For inline comments alone, post to `repos/OWNER/REPO/pulls/NUMBER/comments` via `gh api` with the reviewed `commit_id`, `path`, `line`, `side`, and `body`. For both endpoints, verify the returned `commit_id` before reporting success. On mismatch, stop and report the discrepancy without reposting.
-- For a conversation comment, use `gh pr comment`. For a thread reply, use `gh api` targeting the original comment.
+- By default, send one comment per distinct finding with `gh api --method POST repos/OWNER/REPO/pulls/NUMBER/comments --input -`. Supply JSON with the full reviewed SHA in `commit_id`, repository-relative `path`, integer `line`, `side` (`RIGHT` for additions, `LEFT` for deletions), and `body`.
+- Only when requested, publish a review summary via `gh api --method POST repos/OWNER/REPO/pulls/NUMBER/reviews --input -` with `event` set to `COMMENT`, a nonempty `body`, and the reviewed `commit_id`. If including inline findings, put them in `comments` instead of posting them twice.
+- For either endpoint, verify the returned `commit_id` before reporting success. On mismatch, stop and report the discrepancy without reposting.
+- Use `gh pr comment` for a conversation comment or `gh api` for a thread reply only when specifically requested.
 
 Confirm what was posted and share links when available. If a write fails or its outcome is uncertain, check existing comments and reviews before retrying. Never repeat an unverified write or silently switch publishing channels. Report any partial publication and keep unsent feedback private if access remains blocked.
