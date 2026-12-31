@@ -27,10 +27,11 @@ Use `$review-pull-request` for one prioritized report. The lead selects speciali
 
 The lead can review alone or delegate distinct questions to up to two additional reviewers where supported. The lead verifies findings and combines duplicates.
 
-Reviews stay private by default. The lead prefers GitHub CLI (`gh`) for GitHub access and only publishes when asked. If sign-in is needed, choose between signing in and continuing privately with a local diff or supplied patch.
+For a GitHub PR, the lead tries GitHub CLI (`gh`) first and posts new, verified findings inline by default. The summary stays in chat. If the host requires permission to post, the lead asks before sending comments. Say “chat only” to keep the review private. Standalone branch and patch reviews stay in chat.
 
 ### Example requests
 
+- `$review-pull-request https://github.com/OWNER/REPO/pull/42`
 - `$review-pull-request Review PR #42 against its acceptance criteria and keep the findings private.`
 - `$review-pull-request Re-review PR #42 and post only new, verified findings as inline comments.`
 - `$review-mongodb Check whether concurrent updates to the cart can lose items.`
