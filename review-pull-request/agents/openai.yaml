@@ -1,4 +1,0 @@
-interface:
-  display_name: "Review Pull Request"
-  short_description: "Review a GitHub PR and post findings inline with gh"
-  default_prompt: "Use $review-pull-request to review this PR with gh and post new, verified findings as inline comments."
