@@ -6,7 +6,35 @@ A collection of reusable [agent skills](https://agentskills.io/specification) fo
 
 | Skill | Description |
 |-------|-------------|
-| [`csharp-unit-test-naming`](./csharp-unit-test-naming/SKILL.md) | Enforces Microsoft's official three-part naming convention for C# unit tests, using parameter signatures to differentiate overloaded methods. Use whenever generating, updating, or reviewing unit tests in .NET. |
+| [`review-pull-request`](./review-pull-request/SKILL.md) | Coordinates a PR, branch, or patch review, verifies findings, and rechecks previous feedback. |
+| [`review-dotnet`](./review-dotnet/SKILL.md) | Traces .NET service lifetimes, async work, ASP.NET Core contracts, LINQ, and EF Core behavior. |
+| [`review-database`](./review-database/SKILL.md) | Checks data integrity, concurrency, retries, migrations, and compatibility across deployments. |
+| [`review-sql-server`](./review-sql-server/SKILL.md) | Reviews T-SQL, procedures, generated SQL, indexes, execution plans, and locking. |
+| [`review-mongodb`](./review-mongodb/SKILL.md) | Reviews BSON mapping, document updates, aggregation pipelines, indexes, and consistency. |
+| [`review-security`](./review-security/SKILL.md) | Checks access controls, sensitive data handling, and changes to build and deployment permissions. |
+| [`review-test-quality`](./review-test-quality/SKILL.md) | Checks whether tests catch real regressions, exercise relevant boundaries, and run reliably. |
+| [`csharp-unit-test-naming`](./csharp-unit-test-naming/SKILL.md) | Applies the three-part C# unit test naming convention and distinguishes overloaded methods by parameter signature. |
+
+## Setup
+
+Copy or link the skill folders you want into your agent's skill directory. For [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills), use `.agents/skills/` in the project you want to review or `$HOME/.agents/skills/` for all projects. Cloning this repository alone leaves the folders outside those discovery paths.
+
+For the full review workflow, keep all eight folders side by side. For example, the lead and a specialist should appear at `.agents/skills/review-pull-request/SKILL.md` and `.agents/skills/review-dotnet/SKILL.md`.
+
+## Reviewing changes
+
+Use `$review-pull-request` for one prioritized report. The lead selects specialists based on the behavior that changed. A C# query using SQL Server can call for `review-dotnet`, `review-database`, and `review-sql-server` even when the diff contains only a `.cs` file. Each specialist also works independently.
+
+The lead can review alone or delegate distinct questions to up to two additional reviewers where supported. The lead verifies findings and combines duplicates.
+
+Reviews stay private by default. The lead prefers GitHub CLI (`gh`) for GitHub access and only publishes when asked. If sign-in is needed, choose between signing in and continuing privately with a local diff or supplied patch.
+
+### Example requests
+
+- `$review-pull-request Review PR #42 against its acceptance criteria and keep the findings private.`
+- `$review-pull-request Re-review PR #42 and post only new, verified findings as inline comments.`
+- `$review-mongodb Check whether concurrent updates to the cart can lose items.`
+- `$review-test-quality Would these tests catch a duplicate payment after a retry?`
 
 ## Skill Format
 
