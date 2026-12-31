@@ -32,12 +32,12 @@ Inspect the diff, callers, registrations, dependencies, and configuration for ch
 
 | When the change affects | Use |
 | --- | --- |
-| .NET services, dependency lifetimes, async code, LINQ, ASP.NET Core, or EF Core | [review-dotnet](../review-dotnet/SKILL.md) |
+| .NET services, hosting configuration, dependency lifetimes, async code, LINQ, ASP.NET Core, or EF Core | [review-dotnet](../review-dotnet/SKILL.md) |
 | Persisted data, query semantics, transactions, migrations, or rollout compatibility | [review-database](../review-database/SKILL.md) |
-| SQL Server queries, procedures, locking, indexes, or generated SQL | [review-sql-server](../review-sql-server/SKILL.md) alongside the database review |
-| MongoDB documents, driver operations, pipelines, indexes, or consistency | [review-mongodb](../review-mongodb/SKILL.md) alongside the database review |
-| Access controls, sensitive data, external input, dependency trust, or CI privileges | [review-security](../review-security/SKILL.md) |
-| Automated tests or meaningful regression risks that need a coverage check | [review-test-quality](../review-test-quality/SKILL.md) |
+| SQL Server queries, procedures, triggers, migrations, locking, indexes, or generated SQL | [review-sql-server](../review-sql-server/SKILL.md) alongside the database review |
+| MongoDB documents, validators, driver operations, change streams, pipelines, indexes, sharding, or consistency | [review-mongodb](../review-mongodb/SKILL.md) alongside the database review |
+| Authentication, sessions, access controls, sensitive data, external input, dependency trust, or CI privileges | [review-security](../review-security/SKILL.md) |
+| Automated tests, CI-only changes to test selection or failure reporting, or meaningful regression risks | [review-test-quality](../review-test-quality/SKILL.md) |
 | C# unit test names, classes, or projects | [csharp-unit-test-naming](../csharp-unit-test-naming/SKILL.md) for conventions |
 
 Combine skills within one assignment. A C# change to a MongoDB update can need .NET, general database, and MongoDB checks even if no database scripts changed. Confirm the provider before choosing an engine. Review both engines if both paths change. A documentation-only correction may need none.

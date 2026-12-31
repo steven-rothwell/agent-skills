@@ -1,11 +1,15 @@
 ---
 name: review-test-quality
-description: Use when reviewing automated tests or assessing whether a behavior change has meaningful regression coverage, reliable assertions, and appropriate test boundaries.
+description: Use when reviewing automated tests, changes to CI test selection or execution, or whether a behavior change has meaningful regression coverage and reliable assertions.
 ---
 
 # Review test quality
 
 Map each changed behavior to the tests that would detect a regression. Include existing tests outside the diff. Start with the consequence a caller could observe, then locate the setup, action, and assertion that exercise it.
+
+## Verify execution
+
+Trace a relevant test from CI triggers and job conditions through the target matrix, runner, adapter, discovery rules, filters, and skips. Compare expected tests with the executed names and counts in available reports. Check what happens when zero tests match and whether failures reach the required check through scripts and job settings. For VSTest, check the effective `TreatNoTestsAsError` setting. If results are unavailable, identify what remains unverified.
 
 ## Challenge the evidence
 

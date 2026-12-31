@@ -10,12 +10,14 @@ Confirm the SQL Server provider, schema, and relevant compatibility level or dat
 ## Check the result and write set
 
 - Compare join cardinality, outer join filters, nullable comparisons, date boundaries, and ordering for `TOP` or paged results. For updates and deletes, establish which keys qualify and whether multiple rows can supply conflicting values.
+- Follow writes through constraints, cascades, and triggers. Trace one statement affecting multiple rows through `inserted` and `deleted` as applicable. For aggregate maintenance, try two rows for the same parent and an update that moves a row between parents.
 - Compare lengths, Unicode types, decimal precision and scale, and date types across application parameters, procedure signatures, expressions, and target columns. Check changed result sets, output parameters, and row counts against callers.
 - Trace transaction ownership and error paths through `TRY...CATCH`, `XACT_STATE()`, and `XACT_ABORT` when relevant. Check how the caller handles a rolled-back or uncommittable transaction.
 
 ## Evaluate contention and cost
 
-- Check isolation settings and table hints against the consistency the caller needs. For a suspected deadlock, show two operations acquiring incompatible locks in competing orders. For large migrations, consider lock duration, log growth, and resumability.
+- Compare isolation and table hints with the caller's needs. Trace two reads separated by a concurrent commit under statement-level read committed snapshot isolation versus transaction-level `SNAPSHOT`. Check how callers handle update conflicts. For a suspected deadlock, show competing lock acquisition orders.
+- For DDL, verify support on the deployed engine version and edition and check how the migration runner wraps statements in transactions. Trace a schema lock wait behind a long session, even for online index operations. Check timeout, rollback, log growth, and restart behavior.
 - Compare filters, joins, and ordering with leading index keys, included columns, and filtered index predicates. Check whether implicit conversions or expressions on indexed columns limit seeks. Weigh added index maintenance against the expected reads.
 - Use available execution plans, logical reads, row estimates versus actuals, and representative parameter values. Investigate parameter sensitivity when different values have materially different selectivity. A scan alone is insufficient evidence for an index recommendation.
 
